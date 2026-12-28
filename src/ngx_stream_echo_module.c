@@ -15,6 +15,10 @@
 #include <ngx_stream.h>
 #include <nginx.h>
 
+/* no_exported_close: in nginx core ngx_stream_close_connection() is static */
+#define ngx_stream_close_connection(c) \
+    ngx_stream_finalize_session((ngx_stream_session_t *) (c)->data, NGX_STREAM_OK)
+
 
 typedef enum {
     NGX_STREAM_ECHO_OPCODE_ECHO,            /* for both "echo" and
